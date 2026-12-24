@@ -11,7 +11,7 @@
 session_start();
 
 // 2. Si l'utilisateur est déjà connecté, on le redirige directement vers index.php
-if (isset($_SESSION['username'])) {
+if (isset($_SESSION['email'])) {
     header('Location: index.php');
     exit;
 }
@@ -26,40 +26,42 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // On récupère les champs du formulaire (trim supprime les espaces inutiles autour)
-    $username = trim($_POST['username'] ?? '');
+    $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
     // Vérification simple : les deux champs doivent être remplis
-    if ($username === '' || $password === '') {
+    if ($email === '' || $password === '') {
         $error = "Veuillez remplir tous les champs.";
     } else {
         // 5. REQUÊTE PRÉPARÉE (très important pour la sécurité !)
         // On ne met JAMAIS directement $username dans la requête SQL -> protection contre l'injection SQL.
         // On utilise un paramètre nommé (:username) qui sera envoyé séparément.
-        $sql  = "SELECT id, username, password FROM users WHERE username = :username";
+        $sql  = "SELECT id, email, password FROM user WHERE email = :email";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute(['username' => $username]);
+        $stmt->execute(['email' => $email]);
 
         // 6. On récupère l'utilisateur trouvé (ou "false" s'il n'existe pas)
         $user = $stmt->fetch();
-
-        // 7. On vérifie que l'utilisateur existe ET que le mot de passe correspond au hash en BDD
-        // password_verify() compare le mot de passe tapé ("123456") avec le hash bcrypt stocké en base
+    
+//        if ($user) {
+//          var_dump($user['password']);
+//          var_dump(password_verify($password, $user['password']));
+//          exit;
+// }
         if ($user && password_verify($password, $user['password'])) {
 
-            // Bonne pratique : on régénère l'identifiant de session après une connexion réussie
+           
             session_regenerate_id(true);
-
-            // 8. On enregistre les infos de l'utilisateur dans $_SESSION
-            // Ces données resteront accessibles sur toutes les pages du site !
+ 
+           
             $_SESSION['user_id']  = $user['id'];
-            $_SESSION['username'] = $user['username'];
+            $_SESSION['email'] = $user['email'];
 
-            // 9. Redirection vers la page d'accueil protégée
-            header('Location: index.php');
-            exit;
+          header("Location: index.php");
+          exit;
+        
         } else {
-            // Pour la sécurité, on reste vague : on ne précise pas si c'est le nom ou le mot de passe qui est faux
+
             $error = "Nom d'utilisateur ou mot de passe incorrect.";
         }
     }
@@ -89,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form method="POST" action="login.php" class="space-y-4">
             <div>
                 <label for="username" class="block text-sm font-medium mb-1">Nom d'utilisateur</label>
-                <input type="text" id="username" name="username" required placeholder="ex: amine"
+                <input type="text" id="username" name="email" required placeholder="ex: amine"
                        class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 

@@ -11,13 +11,20 @@ session_start();
 
 // 2. PROTECTION DE LA PAGE :
 // Si la clé 'username' n'existe pas dans $_SESSION, l'utilisateur n'est pas connecté !
-if (!isset($_SESSION['username'])) {
+if (!isset($_SESSION['email'])) {
     header('Location: login.php'); // On le redirige vers le formulaire de connexion
     exit;                          // TRÈS IMPORTANT : on arrête l'exécution du script ici
 }
 
 // 3. On récupère le nom d'utilisateur stocké dans la session
-$username = $_SESSION['username'];
+$username = $_SESSION['email'];
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../functions/ouvrages.php';
+
+$ouvrages = getOuvrages($pdo);
+
+$totalOuvrages = count($ouvrages);
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">

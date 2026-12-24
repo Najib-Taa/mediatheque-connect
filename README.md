@@ -1,85 +1,54 @@
-# PHP + PDO + MySQL + Docker — Exemple d'Authentification (Débutants)
+# MédiathèqueConnect
 
-Ce dépôt contient l'exemple complet réalisé pendant le **Live Coding** : une petite application PHP connectée à une base de données MySQL avec **PDO**, une gestion de **session** (`login`, page protégée `index`, `logout`), **Docker Compose**, **phpMyAdmin**, ainsi que les **4 slides interactifs** du cours.
+## Présentation
 
----
+MédiathèqueConnect est une application web interne destinée à faciliter la gestion d'une médiathèque.
 
-## Structure du projet
+Elle permet aux bibliothécaires de consulter le catalogue, rechercher des ouvrages, enregistrer les prêts et gérer les retours. Elle permet également de gérer les ouvrages et les adhérents.
 
-```text
-php-pdo-docker-demo/
-├── Dockerfile              # Ajoute l'extension pdo_mysql à PHP 8.2 + Apache
-├── docker-compose.yml      # Lance les 3 conteneurs (web, db, phpmyadmin)
-├── init.sql                # Crée la table "users" + 1 utilisateur de test
-├── slides/
-│   └── index.html          # Présentation interactive (4 slides + animations)
-└── src/
-    ├── db.php              # Connexion sécurisée à MySQL avec PDO
-    ├── login.php           # Formulaire de connexion + requête préparée + session
-    ├── index.php           # Page protégée (affiche le nom de l'utilisateur connecté)
-    └── logout.php          # Déconnexion (suppression de la session)
-```
+## Technologies utilisées
 
----
+- **Back-end :** PHP procédural et modulaire
+- **Base de données :** MySQL
+- **Accès aux données :** PDO
+- **Front-end :** HTML / CSS
+- **Environnement local :** Laragon
+- **Éditeur de code :** Visual Studio Code
+- **Versionnement :** Git / GitHub
 
-## Prérequis
+## Planning du projet — 6 jours
 
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé.
+| Jour | Travail prévu |
+|---|---|
+| Jour 1 | Compréhension du brief, organisation du projet et préparation de l'environnement |
+| Jour 2 | Authentification, déconnexion et consultation du catalogue |
+| Jour 3 | Ajout, modification et suppression des ouvrages |
+| Jour 4 | Gestion des prêts et des retours |
+| Jour 5 | Sécurisation de l'application et tests manuels |
+| Jour 6 | Finalisation du README, export SQL et préparation de la démonstration |
 
----
+## Environnement de développement
 
-## Lancer le projet en 2 étapes
+Le projet est développé en local avec **Laragon**.
 
-### 1. Cloner le dépôt et ouvrir le dossier
+- Serveur local : Laragon
+- PHP : 8.1
+- Base de données : MySQL
+- URL locale : http://localhost:8000/
 
-```bash
-git clone https://github.com/AmineDevF/php-pdo-docker-demo.git
-cd php-pdo-docker-demo
-```
+## Base de données
 
-### 2. Démarrer les conteneurs Docker
+La base de données utilisée est `mediatheque`.
 
-```bash
-docker compose up -d --build
-```
+Elle contient les tables suivantes :
 
----
+- `ouvrages`
+- `adherents`
+- `categories`
+- `ouvrage_categorie`
+- `prets`
+- `user`
 
-## Accéder aux services
+## Objectif
 
-| Service | URL | Identifiants |
-| :--- | :--- | :--- |
-| **Application PHP** | http://localhost:8080 | Utilisateur : `amine` / Mot de passe : `123456` |
-| **phpMyAdmin** | http://localhost:8081 | Utilisateur : `app_user` / Mot de passe : `app_password` *(ou `root` / `root`)* |
-| **Slides du cours (en ligne)** | https://aminedevf.github.io/php-pdo-docker-demo/ | Raccourcis : `←` / `→` pour naviguer, `Espace` pour Pause/Lecture, `F11` plein écran |
-| **Slides du cours (local)** | Ouvrir `slides/index.html` dans votre navigateur | Fonctionne aussi hors-ligne (avec Tailwind CDN) |
-
----
-
-## Ce que vous apprenez dans cet exemple
-
-1. **PHP côté serveur** : le code PHP est exécuté par Apache avant d'envoyer du HTML au navigateur.
-2. **Docker Compose & ports** :
-   * `"8080:80"` = port `8080` sur votre PC → port `80` à l'intérieur du conteneur `web`.
-   * Chaque conteneur est isolé : `web` et `phpmyadmin` peuvent tous deux écouter sur leur propre port `80` interne.
-3. **Connexion PDO (`src/db.php`)** :
-   * L'hôte MySQL dans Docker est **`db`** (le nom du service), et **non** `localhost`.
-4. **Les 3 réflexes sécurité** :
-   * **Requêtes préparées** (`$pdo->prepare(...)`) → protection contre les injections SQL.
-   * **Mots de passe hachés** (`password_hash()` / `password_verify()`) → jamais stockés en clair.
-   * **Échappement HTML** (`htmlspecialchars()`) → protection contre les failles XSS.
-
----
-
-## Commandes utiles & dépannage
-
-```bash
-# Arrêter les conteneurs
-docker compose down
-
-# Réinitialiser complètement la base de données (ex: après modification de init.sql)
-docker compose down -v
-docker compose up -d --build
-```
-
-> **Port `8080` déjà occupé ?** Dans `docker-compose.yml`, modifiez uniquement le port **à gauche** (par exemple `"8090:80"`), gardez toujours `:80` à droite, puis relancez `docker compose up -d`.
+Développer une application fonctionnelle, simple à utiliser et sécurisée, en respectant les exigences du brief et en utilisant PHP avec PDO.
